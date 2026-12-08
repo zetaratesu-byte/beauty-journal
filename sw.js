@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beauty-journal-v1';
+const CACHE_NAME = 'beauty-journal-v2';
 const APP_FILES = [
   './',
   './index.html',
