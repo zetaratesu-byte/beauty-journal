@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beauty-journal-v4';
+const CACHE_NAME = 'beauty-journal-v6';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
