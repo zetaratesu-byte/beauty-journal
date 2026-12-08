@@ -1,20 +1,17 @@
 {
   "id": "./",
   "name": "MY BEAUTY JOURNAL",
-  "short_name": "BEAUTY JOURNAL",
-  "description": "My personal wellness journal",
+  "short_name": "Beauty Journal",
+  "description": "A little better, every day. Your personal wellness journal.",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#F8F5EF",
-  "theme_color": "#A76D70",
+  "theme_color": "#F8F5EF",
   "icons": [
-    {
-      "src": "./icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ]
 }

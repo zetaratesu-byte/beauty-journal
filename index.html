@@ -3,16 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MY BEAUTY JOURNAL</title>
-<meta name="theme-color" content="#A76D70">
-<meta name="description" content="My personal wellness journal">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./icon.png">
-<link rel="apple-touch-icon" href="./icon.png">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F8F5EF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="BEAUTY JOURNAL">
+<meta name="apple-mobile-web-app-title" content="MY BEAUTY JOURNAL">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>MY BEAUTY JOURNAL</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap');
 :root{
@@ -72,6 +70,33 @@ canvas{width:100%;height:190px;display:block}
 .stat-number{font-family:'Cormorant Garamond',serif;font-size:30px}
 .month-label{font-family:'Cormorant Garamond',serif;font-size:23px}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:9px;letter-spacing:2px}
+
+/* VISION BOARD & HOME EDITION */
+.home-hero{position:relative;overflow:hidden;min-height:260px;background:#e9e4dc;margin:0 0 24px;display:flex;align-items:flex-end}
+.home-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-hero:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(25,24,22,.55))}
+.home-hero-copy{position:relative;z-index:1;color:white;padding:22px;width:100%;text-shadow:0 1px 8px #3338}
+.home-hero-copy .eyebrow{font-size:9px;letter-spacing:3px}
+.home-hero-copy h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;margin:6px 0}
+.home-hero-copy p{font-size:11px;margin:0;line-height:1.8}
+.home-hero.empty-hero{background:linear-gradient(135deg,#e8e0d8,#dce8df 60%,#ead9d8);min-height:220px}
+.home-hero.empty-hero:after{display:none}.home-hero.empty-hero .home-hero-copy{color:#5d625a;text-shadow:none}
+.vision-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vision-card{background:var(--white);border:1px solid var(--line);overflow:hidden}
+.vision-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee}
+.vision-card-body{padding:11px}.vision-card-title{font-family:'Cormorant Garamond',serif;font-size:20px;margin:0 0 4px}
+.vision-card-note{font-size:10px;color:var(--muted);line-height:1.7;white-space:pre-wrap}
+.vision-card .btn-row{margin-top:8px}.vision-card .btn{padding:7px 8px;font-size:9px}
+.vision-empty{padding:30px 15px;text-align:center;background:#f2eee8;color:var(--muted);line-height:2;font-size:11px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.calendar-head{font-size:9px;color:var(--muted);padding:5px 0}
+.calendar-day{min-height:42px;padding:5px 2px;background:#f7f3ed;font-size:10px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.calendar-day.has-log{background:#e8efe9;color:#567662}.calendar-day.today{outline:1px solid var(--rose)}
+.calendar-day .dot{font-size:8px;color:var(--rose)}
+.photo-input{display:none}
+@media(max-width:520px){.home-hero{min-height:230px}.vision-grid{gap:8px}.vision-card-body{padding:9px}.calendar-day{min-height:37px}}
+
 @media(max-width:520px){
 main{padding:20px 13px 50px}
 .grid{gap:8px}.panel{padding:13px}
@@ -90,6 +115,7 @@ nav button{padding:9px 7px;font-size:9px}
 <nav>
 <button class="active" data-page="home">HOME</button>
 <button data-page="record">RECORD</button>
+<button data-page="vision">VISION BOARD</button>
 <button data-page="library">LIBRARY</button>
 <button data-page="menu">DAILY MENU</button>
 <button data-page="progress">PROGRESS</button>
@@ -97,6 +123,7 @@ nav button{padding:9px 7px;font-size:9px}
 
 <main>
 <section id="home" class="page active">
+<div id="homeHero" class="home-hero empty-hero"><div class="home-hero-copy"><div class="eyebrow">A MOMENT FOR YOURSELF</div><h2>Your little sanctuary.</h2><p>お気に入りの景色を、今日の小さなお守りに。</p><button class="btn light" onclick="showPage(&quot;vision&quot;)">BUILD YOUR VISION BOARD</button></div></div>
 <div class="date-line" id="today"></div>
 <h2 class="section-title">A little better, every day.</h2>
 <div class="section-sub">YOUR DAILY WELLNESS JOURNAL</div>
@@ -118,7 +145,7 @@ nav button{padding:9px 7px;font-size:9px}
 <h3>MY LITTLE ACHIEVEMENTS</h3><div id="homeAchievements" class="small">今日の達成を記録してみよう！</div>
 <div class="btn-row"><button class="btn light" onclick="showPage('record')">ADD ACHIEVEMENTS</button></div>
 </div>
-<div class="quote">"I do believe I have been changed for the better."</div>
+<div class="quote">“I do believe I have been changed for the better.”</div>
 </section>
 
 <section id="record" class="page">
@@ -153,6 +180,21 @@ nav button{padding:9px 7px;font-size:9px}
 <div class="small" style="margin-top:10px" id="achievementCount"></div>
 </div>
 <div class="panel"><h3>RECORD HISTORY</h3><div id="recordHistory"></div></div>
+</section>
+
+
+<section id="vision" class="page">
+<h2 class="section-title">My Vision Board</h2><div class="section-sub">COLLECT WHAT INSPIRES YOU</div>
+<div class="panel">
+<h3>ADD YOUR INSPIRATION</h3>
+<div class="field"><label>IMAGE</label><input id="visionFiles" class="photo-input" type="file" accept="image/*" multiple onchange="addVisionImages(event)"><button class="btn rose" type="button" onclick="$('visionFiles').click()">＋ CHOOSE PHOTOS</button></div>
+<div class="small">スマホの写真や保存した画像を追加できます。画像はこのブラウザ内に保存されます。</div>
+<div class="field" style="margin-top:14px"><label>IMAGE TITLE (OPTIONAL)</label><input id="visionTitle" placeholder="たとえば、好きな風景・なりたい自分"></div>
+<div class="field"><label>NOTE (OPTIONAL)</label><textarea id="visionNote" placeholder="この画像が好きな理由、思い出したいこと"></textarea></div>
+<div class="small">画像を選ぶと登録されます。複数枚を選んだ場合、同じタイトル・メモがそれぞれに付きます。</div>
+</div>
+<div class="panel"><div class="vision-tools"><h3 style="margin:0;flex:1">MY COLLECTION</h3><span class="small" id="visionCount">0 IMAGES</span></div><div id="visionGallery" style="margin-top:14px"><div class="vision-empty">ここにお気に入りの景色や絵画を集めよう。<br>あなたの「好き」が詰まった小さなギャラリーに。</div></div></div>
+<div class="small">※画像は端末・ブラウザ内に保存されます。ブラウザのデータ削除や端末変更に備えて、定期的にバックアップを保存してください。</div>
 </section>
 
 <section id="library" class="page">
@@ -206,6 +248,7 @@ nav button{padding:9px 7px;font-size:9px}
 <div class="panel"><h3>WEIGHT TREND</h3><canvas id="weightChart"></canvas><div class="small">日々の変動より、長期的な傾向を見てみよう。</div></div>
 <div class="panel"><h3>WAIST TREND</h3><canvas id="waistChart"></canvas></div>
 <div class="panel"><h3>BODY FAT TREND</h3><canvas id="fatChart"></canvas></div>
+<div class="panel"><h3>MY LITTLE STEPS</h3><div class="small" style="margin-bottom:12px">記録や達成があった日。何もできなかった日も、もちろん大切な一日。</div><div id="achievementCalendar"></div></div>
 <div class="panel">
 <h3>MONTHLY REVIEW</h3><div class="month-label" id="reviewMonth"></div>
 <div class="grid" style="margin-top:12px">
@@ -222,13 +265,13 @@ nav button{padding:9px 7px;font-size:9px}
 </div>
 <div class="panel"><h3>PAST MONTHS</h3><div id="pastReviews"></div></div>
 <div class="panel">
-<h3>DATA BACKUP</h3><div class="small">記録はこのスマホのブラウザ内に保存されます。GitHubには記録データを送信しません。機種変更やブラウザのデータ消去に備えて、定期的にEXPORT DATAでバックアップしてください。</div>
+<h3>DATA BACKUP</h3><div class="small">記録とVision Boardの画像をJSONファイルにまとめて保存できます。画像が多いとファイルサイズが大きくなります。</div>
 <div class="btn-row"><button class="btn" onclick="exportData()">EXPORT DATA</button><button class="btn light" onclick="$('importFile').click()">IMPORT DATA</button>
 <input type="file" id="importFile" accept=".json" hidden onchange="importData(event)"></div>
 </div>
 </section>
 </main>
-<footer>MY BEAUTY JOURNAL · MADE FOR MYSELF</footer>
+<footer>MY BEAUTY JOURNAL · MADE FOR MYSELF · A LITTLE BETTER, EVERY DAY</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -241,6 +284,19 @@ let daily=JSON.parse(localStorage.getItem('beautyDaily')||'{}');
 let completed=JSON.parse(localStorage.getItem('beautyCompleted')||'{}');
 let reviews=JSON.parse(localStorage.getItem('beautyReviews')||'{}');
 const defaults=['ちょっとした距離を歩いた','階段を使った','ストレッチをした','水分補給を意識した','無理せず休めた','身体を動かした','早めに寝る準備をした'];
+
+// Vision Board images are stored in IndexedDB so they do not crowd localStorage.
+const VISION_DB='beautyJournalVisionDB', VISION_STORE='images';
+function openVisionDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(VISION_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(VISION_STORE))req.result.createObjectStore(VISION_STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function visionRequest(mode,fn){const db=await openVisionDB();return new Promise((resolve,reject)=>{const tx=db.transaction(VISION_STORE,mode),store=tx.objectStore(VISION_STORE);let req=fn(store);if(req){req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);}else{tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);}});}
+async function getVisionImages(){return (await visionRequest('readonly',s=>s.getAll()))||[];}
+async function addVisionImages(e){const files=[...(e.target.files||[])];if(!files.length)return;const title=$('visionTitle').value.trim(),note=$('visionNote').value.trim();for(const file of files){if(!file.type.startsWith('image/'))continue;const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});await visionRequest('readwrite',s=>s.put({id:Date.now()+Math.random(),data,title:title||file.name.replace(/\.[^.]+$/,''),note,favorite:false,showHome:false,createdAt:new Date().toISOString()}));}e.target.value='';await renderVisionBoard();updateHome();alert('画像を追加しました！');}
+async function renderVisionBoard(){const imgs=await getVisionImages();$('visionCount').textContent=`${imgs.length} IMAGES`;if(!imgs.length){$('visionGallery').innerHTML='<div class="vision-empty">ここにお気に入りの景色や絵画を集めよう。<br>あなたの「好き」が詰まった小さなギャラリーに。</div>';return;}$('visionGallery').innerHTML='<div class="vision-grid">'+imgs.sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(x=>`<article class="vision-card"><img src="${x.data}" alt="${esc(x.title)}"><div class="vision-card-body"><h4 class="vision-card-title">${esc(x.title||'Untitled')}</h4>${x.note?`<div class="vision-card-note">${esc(x.note)}</div>`:''}<div class="btn-row"><button class="btn ${x.favorite?'mint':'light'}" onclick="toggleVision(${x.id},'favorite')">${x.favorite?'♥ FAVORITE':'♡ FAVORITE'}</button><button class="btn ${x.showHome?'rose':'light'}" onclick="toggleVision(${x.id},'showHome')">${x.showHome?'HOME IMAGE ✓':'SET AS HOME'}</button><button class="btn light" onclick="deleteVision(${x.id})">DELETE</button></div></div></article>`).join('')+'</div>';}
+async function toggleVision(id,key){const imgs=await getVisionImages();const item=imgs.find(x=>x.id===id);if(!item)return;if(key==='showHome'){for(const x of imgs)x.showHome=false;item.showHome=!item.showHome;const db=await openVisionDB();await new Promise((resolve,reject)=>{const tx=db.transaction(VISION_STORE,'readwrite'),st=tx.objectStore(VISION_STORE);imgs.forEach(x=>st.put(x));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}else{item[key]=!item[key];await visionRequest('readwrite',s=>s.put(item));}await renderVisionBoard();updateHome();}
+async function deleteVision(id){if(!confirm('この画像を削除しますか？'))return;await visionRequest('readwrite',s=>s.delete(id));await renderVisionBoard();updateHome();}
+async function renderHomeVision(){const imgs=await getVisionImages(),x=imgs.find(v=>v.showHome)||imgs.find(v=>v.favorite)||imgs[0],hero=$('homeHero');if(!x){hero.className='home-hero empty-hero';hero.innerHTML='<div class="home-hero-copy"><div class="eyebrow">A MOMENT FOR YOURSELF</div><h2>Your little sanctuary.</h2><p>お気に入りの景色を、今日の小さなお守りに。</p><button class="btn light" onclick="showPage(&quot;vision&quot;)">BUILD YOUR VISION BOARD</button></div>';return;}hero.className='home-hero';hero.innerHTML=`<img src="${x.data}" alt="${esc(x.title)}"><div class="home-hero-copy"><div class="eyebrow">A MOMENT FOR YOURSELF</div><h2>${esc(x.title||'A little inspiration')}</h2><p>${esc(x.note||'A little better, every day.')}</p><button class="btn light" onclick="showPage('vision')">OPEN MY VISION BOARD</button></div>`;}
+function renderAchievementCalendar(){const m=monthNow(),[yy,mm]=m.split('-').map(Number),first=new Date(yy,mm-1,1).getDay(),last=new Date(yy,mm,0).getDate(),heads=['SUN','MON','TUE','WED','THU','FRI','SAT'];let html='<div class="calendar-grid">'+heads.map(x=>`<div class="calendar-head">${x}</div>`).join('');for(let i=0;i<first;i++)html+='<div></div>';for(let d=1;d<=last;d++){const key=`${m}-${String(d).padStart(2,'0')}`,has=(daily[key]?.achievements||[]).length||(completed[key]||[]).length||records[key],isToday=key===today();html+=`<div class="calendar-day ${has?'has-log':''} ${isToday?'today':''}"><span>${d}</span>${has?'<span class="dot">✦</span>':''}</div>`;}html+='</div>';$('achievementCalendar').innerHTML=html;}
+
 
 function saveAll(){
 localStorage.setItem('beautyRecords',JSON.stringify(records));
@@ -256,9 +312,10 @@ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
 $(id).classList.add('active');
 if(id==='progress')renderProgress();
+if(id==='vision')renderVisionBoard();
 if(id==='library')renderLibrary();
 if(id==='record')renderRecordPage();
-if(id==='menu')renderPlan();
+if(id==='menu')renderPlan();renderHomeVision();
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 $('today').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
@@ -422,7 +479,7 @@ ctx.fillText(p.value,x(i),y(p.value)-9);ctx.fillText(p.date.slice(5),x(i),height
 }
 function renderProgress(){
 const m=monthNow();$('reviewMonth').textContent=m.replace('-',' / ');
-drawChart('weightChart','weight');drawChart('waistChart','waist');drawChart('fatChart','fat');
+drawChart('weightChart','weight');drawChart('waistChart','waist');drawChart('fatChart','fat');renderAchievementCalendar();
 const recordDays=Object.keys(records).filter(d=>d.startsWith(m)&&Object.values(records[d]).some(v=>v!==null&&v!==undefined)).length;
 const exerciseDays=Object.keys(completed).filter(d=>d.startsWith(m)&&completed[d].length>0).length;
 const achievementDays=Object.keys(daily).filter(d=>d.startsWith(m)&&(daily[d].achievements||[]).length>0).length;
@@ -439,44 +496,40 @@ function saveMonthlyReview(){
 reviews[monthNow()]={best:$('bestMoment').value,next:$('nextMonth').value};
 saveAll();renderProgress();alert('今月の振り返りを保存しました！');
 }
-function exportData(){
-const data={records,workouts,plans,daily,completed,reviews};
+async function exportData(){
+const visionImages=await getVisionImages();
+const data={records,workouts,plans,daily,completed,reviews,visionImages,version:2};
 const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-a.download='beauty-journal-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;
+a.download='beauty-journal-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function importData(e){
+async function importData(e){
 const file=e.target.files[0];if(!file)return;
 const reader=new FileReader();
-reader.onload=()=>{
+reader.onload=async()=>{
 try{
 const d=JSON.parse(reader.result);
 if(!d.records||!Array.isArray(d.workouts)||!d.plans)throw new Error();
 if(!confirm('現在のデータを読み込んだデータで置き換えますか？'))return;
 records=d.records;workouts=d.workouts;plans=d.plans;
 daily=d.daily||{};completed=d.completed||{};reviews=d.reviews||{};
-saveAll();updateHome();renderHistory();renderLibrary();renderRecordPage();
+if(Array.isArray(d.visionImages)){const db=await openVisionDB();await new Promise((resolve,reject)=>{const tx=db.transaction(VISION_STORE,'readwrite'),st=tx.objectStore(VISION_STORE);st.clear();d.visionImages.forEach(x=>st.put(x));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+saveAll();updateHome();renderHistory();renderLibrary();renderRecordPage();await renderVisionBoard();
 alert('データを読み込みました！');
 }catch(err){alert('ファイルを読み込めませんでした。');}
 e.target.value='';
 };
 reader.readAsText(file);
 }
-// Ask the browser to keep this app's local records available when possible.
-if (navigator.storage && navigator.storage.persist) {
-  navigator.storage.persist().catch(() => {});
-}
+updateHome();renderHistory();renderLibrary();renderAchievements();renderVisionBoard();
+</script>
 
-// Enable offline use after the app is served over HTTPS (GitHub Pages).
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => {
-      console.warn('Service worker registration failed:', err);
-    });
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker registration failed:', err));
   });
 }
-
-updateHome();renderHistory();renderLibrary();renderAchievements();
 </script>
 </body>
 </html>

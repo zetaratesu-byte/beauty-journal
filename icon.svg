@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#F8F5EF"/>
+  <circle cx="256" cy="256" r="188" fill="#E8EFEA"/>
+  <path d="M256 365c-18-51-86-94-86-158 0-36 26-65 59-65 17 0 30 9 37 24 7-15 20-24 37-24 33 0 59 29 59 65 0 64-68 107-86 158Z" fill="#D8A9A6" stroke="#A76D70" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M256 365c-4-56 9-105 43-151" fill="none" stroke="#6F927C" stroke-width="10" stroke-linecap="round"/>
+  <path d="M258 293c-43-7-65-27-72-58 38-1 63 17 72 58Z" fill="#9BB7A6" stroke="#6F927C" stroke-width="7" stroke-linejoin="round"/>
+  <text x="256" y="438" text-anchor="middle" font-family="Georgia,serif" font-size="34" letter-spacing="5" fill="#6D625C">MBJ</text>
+</svg>
