@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MY BEAUTY JOURNAL",
+  "short_name": "BEAUTY JOURNAL",
+  "description": "My personal wellness journal",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8F5EF",
+  "theme_color": "#A76D70",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
